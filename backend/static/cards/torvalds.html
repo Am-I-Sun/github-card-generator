@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Linus Torvalds — GitHub Dev Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:2rem 1rem;
+  }
+  .card{
+    width:100%;max-width:500px;
+    background:#1a1440;
+    border:1px solid #302b63;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 60px rgba(247,151,30,.2),0 20px 60px rgba(0,0,0,.4);
+  }
+
+  /* Banner */
+  .banner{
+    height:100px;
+    background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);
+    position:relative;
+    display:flex;align-items:flex-end;justify-content:flex-end;
+    padding:.75rem 1.25rem;
+  }
+  .banner::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 20% 50%,rgba(247,151,30,.2),transparent 60%);
+  }
+  .theme-badge{
+    font-size:1.8rem;
+    position:relative;z-index:1;
+    filter:drop-shadow(0 2px 8px rgba(247,151,30,.2));
+  }
+
+  /* Avatar */
+  .avatar-wrap{
+    margin:-44px 0 0 24px;
+    position:relative;z-index:2;
+  }
+  .avatar{
+    width:88px;height:88px;border-radius:50%;
+    border:3px solid #1a1440;
+    object-fit:cover;display:block;
+    box-shadow:0 0 20px rgba(247,151,30,.2);
+  }
+
+  /* Body */
+  .body{padding:.85rem 1.5rem 1.5rem}
+  .name{font-size:1.35rem;font-weight:800;color:#f0e6ff;margin-top:.35rem}
+  .handle{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#b39ddb;margin-top:.1rem}
+  .vibe{
+    font-size:.9rem;color:#f7971e;font-weight:600;
+    margin-top:.65rem;line-height:1.5;
+    text-shadow:0 0 12px rgba(247,151,30,.2);
+  }
+  .bio{font-size:.84rem;color:#b39ddb;margin-top:.45rem;line-height:1.55}
+
+  /* Badges */
+  .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
+  .badge{
+    background:#2d1b69;color:#ffd200;
+    border:1px solid #f7971e44;
+    border-radius:99px;font-size:.75rem;font-weight:600;
+    padding:.25rem .75rem;
+    transition:transform .15s;
+  }
+  .badge:hover{transform:scale(1.07)}
+
+  /* Fun fact */
+  .fun-fact{
+    background:#2d1b69;
+    border-left:3px solid #f7971e;
+    border-radius:0 8px 8px 0;
+    color:#f0e6ff;font-size:.82rem;line-height:1.55;
+    margin-top:1rem;padding:.65rem .85rem;
+  }
+  .fun-fact::before{content:'💡 ';}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+  .stat{
+    background:#0f0c29;border:1px solid #302b63;
+    border-radius:10px;padding:.65rem .5rem;text-align:center;
+  }
+  .stat-val{font-size:1.3rem;font-weight:800;color:#f7971e}
+  .stat-lbl{font-size:.7rem;color:#b39ddb;text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem}
+
+  /* Languages */
+  .section-title{font-size:.72rem;font-weight:700;color:#b39ddb;text-transform:uppercase;letter-spacing:.1em;margin:1.1rem 0 .55rem}
+  .lang-track{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+  .ls{height:100%}
+  .lang-legend{display:flex;flex-wrap:wrap;gap:.3rem .7rem;margin-top:.5rem}
+  .ll{display:flex;align-items:center;gap:.3rem;font-size:.75rem;color:#b39ddb}
+  .ld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+  /* Repos */
+  .repo{
+    display:block;text-decoration:none;
+    background:#0f0c29;border:1px solid #302b63;
+    border-radius:10px;padding:.75rem .9rem;
+    margin-bottom:.55rem;
+    transition:border-color .2s,transform .15s;
+    color:inherit;
+  }
+  .repo:hover{border-color:#f7971e;transform:translateX(3px)}
+  .repo-name{font-size:.85rem;font-weight:700;color:#f7971e}
+  .repo-desc{font-size:.78rem;color:#b39ddb;margin-top:.25rem;line-height:1.4}
+  .repo-meta{display:flex;gap:.6rem;margin-top:.4rem;font-size:.75rem;color:#b39ddb}
+
+  /* Footer */
+  .card-footer{
+    border-top:1px solid #302b63;
+    padding:.7rem 1.5rem;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.72rem;color:#b39ddb;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="banner"><span class="theme-badge">🦸</span></div>
+  <div class="avatar-wrap">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/1024025?v=4" alt="Linus Torvalds" />
+  </div>
+  <div class="body">
+    <div class="name">Linus Torvalds</div>
+    <div class="handle">@torvalds</div>
+    <div class="vibe">"A foundational architect who crafts systems with elegant, low-level precision."</div>
+    
+
+    <div class="badges"><span class="badge">C Programming</span><span class="badge">Assembly Language</span><span class="badge">System Architecture</span></div>
+
+    <div class="fun-fact">Despite his unparalleled impact with C, his top languages reveal an embrace of Rust for modern system programming.</div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-val">11</div><div class="stat-lbl">Repos</div></div>
+      <div class="stat"><div class="stat-val">303.3k</div><div class="stat-lbl">Followers</div></div>
+      <div class="stat"><div class="stat-val">2011</div><div class="stat-lbl">Since</div></div>
+    </div>
+
+    <div class="section-title">Languages</div><div class="lang-track"><div class="ls" style="flex:98.3;background:#3572A5" title="C"></div><div class="ls" style="flex:0.7;background:#f1e05a" title="Assembly"></div><div class="ls" style="flex:0.4;background:#e34c26" title="Shell"></div><div class="ls" style="flex:0.3;background:#bc8cff" title="Rust"></div><div class="ls" style="flex:0.3;background:#3fb950" title="Python"></div></div><div class="lang-legend"><span class="ll"><span class="ld" style="background:#3572A5"></span>C</span><span class="ll"><span class="ld" style="background:#f1e05a"></span>Assembly</span><span class="ll"><span class="ld" style="background:#e34c26"></span>Shell</span><span class="ll"><span class="ld" style="background:#bc8cff"></span>Rust</span><span class="ll"><span class="ld" style="background:#3fb950"></span>Python</span></div>
+
+    <div class="section-title">Top Repositories</div>
+            <a class="repo" href="https://github.com/torvalds/HunspellColorize" target="_blank" rel="noopener">
+              <div class="repo-name">📦 HunspellColorize</div>
+              <div class="repo-desc">Wrapper around 'less' to colorize spelling mistakes using Hunspell</div>
+              <div class="repo-meta">
+                <span>⭐ 344</span>
+                <span>🍴 15</span>
+                <span>● C</span>
+              </div>
+            </a>
+
+            <a class="repo" href="https://github.com/torvalds/AudioNoise" target="_blank" rel="noopener">
+              <div class="repo-name">📦 AudioNoise</div>
+              <div class="repo-desc">Random digital audio effects</div>
+              <div class="repo-meta">
+                <span>⭐ 4.4k</span>
+                <span>🍴 208</span>
+                <span>● C</span>
+              </div>
+            </a>
+
+            <a class="repo" href="https://github.com/torvalds/GuitarPedal" target="_blank" rel="noopener">
+              <div class="repo-name">📦 GuitarPedal</div>
+              <div class="repo-desc">Linus learns analog circuits</div>
+              <div class="repo-meta">
+                <span>⭐ 1.9k</span>
+                <span>🍴 67</span>
+                <span>● C</span>
+              </div>
+            </a>
+  </div>
+
+  <div class="card-footer">
+    <span>Portland, OR</span>
+    <span>⚡ Powered by Gemini 2.5 Flash</span>
+  </div>
+</div>
+</body>
+</html>
