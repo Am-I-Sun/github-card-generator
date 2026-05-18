@@ -400,7 +400,7 @@
 
   <script>
     // ── Config ──────────────────────────────────────────────────────────────
-    const API_BASE = window.ENV_API_URL || 'https://github-card-backend-51525339130.us-central1.run.app/';
+    const API_BASE = window.ENV_API_URL || 'http://localhost:8000';
 
     // ── DOM refs ────────────────────────────────────────────────────────────
     const usernameInput  = document.getElementById('username-input');
@@ -431,107 +431,8 @@
     }
 
     // ── Render card ──────────────────────────────────────────────────────────
-    function renderCard(card) {
-      const topLangs  = (card.top_languages || []).slice(0, 10);
-      const totalBytes = topLangs.reduce((s, l) => s + l.bytes, 0);
-
-      // Language bar segments
-      const barSegs = topLangs.map((l, i) => {
-        const pct = totalBytes ? ((l.bytes / totalBytes) * 100).toFixed(2) : 0;
-        return `<div class="lang-bar-seg" style="flex:${pct};background:${langColor(i)}" title="${escHtml(l.language)} ${pct}%"></div>`;
-      }).join('');
-
-      // Language legend
-      const langLegend = topLangs.slice(0, 6).map((l, i) =>
-        `<span class="lang-legend-item">
-           <span class="lang-dot" style="background:${langColor(i)}"></span>
-           ${escHtml(l.language)}
-         </span>`
-      ).join('');
-
-      // Top repos
-      const repoCards = (card.top_repos || []).map(r =>
-        `<a class="repo-card" href="${escHtml(r.url)}" target="_blank" rel="noopener">
-           <div class="repo-name">📦 ${escHtml(r.name)}</div>
-           ${r.description ? `<div class="repo-desc">${escHtml(r.description)}</div>` : ''}
-           <div class="repo-meta">
-             <span>⭐ ${fmtNum(r.stars)}</span>
-             <span>🍴 ${fmtNum(r.forks)}</span>
-             ${r.language ? `<span>● ${escHtml(r.language)}</span>` : ''}
-           </div>
-         </a>`
-      ).join('');
-
-      // Meta items
-      const metaItems = [
-        card.location   && `<span>📍 ${escHtml(card.location)}</span>`,
-        card.company    && `<span>🏢 ${escHtml(card.company)}</span>`,
-        card.blog       && `<span>🔗 <a href="${escHtml(card.blog)}" target="_blank" rel="noopener" style="color:inherit">${escHtml(card.blog)}</a></span>`,
-        card.twitter_username && `<span>🐦 @${escHtml(card.twitter_username)}</span>`,
-        card.member_since && `<span>🗓 Since ${escHtml(card.member_since)}</span>`,
-      ].filter(Boolean).join('');
-
-      cardContainer.innerHTML = `
-        <div class="dev-card" id="dev-card">
-          <div class="card-banner"></div>
-          <div class="card-body">
-            <div class="card-avatar-wrap">
-              ${card.avatar_url
-                ? `<img class="card-avatar" src="${escHtml(card.avatar_url)}" alt="${escHtml(card.username)}" />`
-                : `<div class="card-avatar-placeholder">🧑‍💻</div>`}
-            </div>
-
-            <div style="margin-top:.6rem">
-              <div class="card-name">${escHtml(card.name || card.username)}</div>
-              <div class="card-username">@${escHtml(card.username)}</div>
-              ${card.dev_title ? `<span class="card-title">${escHtml(card.dev_title)}</span>` : ''}
-              ${card.bio     ? `<p class="card-bio">${escHtml(card.bio)}</p>` : ''}
-              ${card.summary ? `<p class="card-summary">${escHtml(card.summary)}</p>` : ''}
-              ${metaItems    ? `<div class="card-meta">${metaItems}</div>` : ''}
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-box">
-                <div class="stat-value">${fmtNum(card.public_repos  || 0)}</div>
-                <div class="stat-label">Repos</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-value">${fmtNum(card.followers || 0)}</div>
-                <div class="stat-label">Followers</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-value">${fmtNum(card.following || 0)}</div>
-                <div class="stat-label">Following</div>
-              </div>
-            </div>
-
-            ${topLangs.length ? `
-              <div class="section-title">Languages</div>
-              <div class="lang-bar-track">${barSegs}</div>
-              <div class="lang-legend">${langLegend}</div>
-            ` : ''}
-
-            ${card.top_repos?.length ? `
-              <div class="section-title">Top Repositories</div>
-              <div class="repo-list">${repoCards}</div>
-            ` : ''}
-          </div>
-
-          <div class="card-footer">
-            <span class="powered-by">⚡ Powered by Gemini 2.5 Flash + Google ADK</span>
-            <button id="download-btn">⬇ Download</button>
-          </div>
-        </div>`;
-
-      // Wire download button
-      document.getElementById('download-btn').addEventListener('click', () => {
-        const json = JSON.stringify(card, null, 2);
-        const blob = new Blob([json], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `devcard-${card.username}.json`;
-        a.click();
-      });
+    function renderCard(html) {
+      cardContainer.innerHTML = html;
     }
 
     // ── Generate handler ─────────────────────────────────────────────────────
@@ -558,9 +459,9 @@
           throw new Error(err.detail || `HTTP ${res.status}`);
         }
 
-        const { card } = await res.json();
+        const { html } = await res.json();
         setStatus('');
-        renderCard(card);
+        renderCard(html);
       } catch (err) {
         setStatus(`❌ ${err.message}`, true);
       } finally {

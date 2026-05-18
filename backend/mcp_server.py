@@ -635,5 +635,5 @@ async def save_card(username: str, html: str) -> str:
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8001))
+    port = int(os.environ.get("PORT", 8080))
     mcp.run(transport="sse", host="0.0.0.0", port=port)
