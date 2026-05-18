@@ -432,6 +432,7 @@
 
     // ── Render card ──────────────────────────────────────────────────────────
     function renderCard(html) {
+      console.log("renderCard called, html length:", html ? html.length : 0);
       cardContainer.innerHTML = html;
     }
 
@@ -459,9 +460,16 @@
           throw new Error(err.detail || `HTTP ${res.status}`);
         }
 
-        const { html } = await res.json();
-        setStatus('');
+        const data = await res.json();
+        console.log("Response data:", data);
+        
+        const { html } = data;
+        console.log("HTML length:", html ? html.length : 0);
+        
         renderCard(html);
+        setStatus('');
+        generateBtn.disabled = false;
+
       } catch (err) {
         setStatus(`❌ ${err.message}`, true);
       } finally {

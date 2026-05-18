@@ -4,7 +4,7 @@ mcp_server.py — FastMCP server for GitHub Dev Card Generator.
 Tools
 -----
 1. scrape_github       — fetch public GitHub profile + repo data
-2. analyze_profile     — run Gemini 2.5 Flash personality analysis
+2. analyze_profile     — run Gemini 2.5 Flash (or other models) personality analysis
 3. generate_card_html  — render a self-contained themed HTML dev card
 4. save_card           — persist the HTML and return its URL path
 
@@ -34,7 +34,7 @@ load_dotenv()
 
 GITHUB_API = "https://api.github.com"
 STATIC_DIR = pathlib.Path(__file__).parent / "static" / "cards"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
 
 # ---------------------------------------------------------------------------
 # MCP server
@@ -579,7 +579,6 @@ async def generate_card_html(username: str, github_data: dict, analysis: dict) -
 
   <div class="card-footer">
     <span>{location or 'Earth 🌍'}</span>
-    <span>⚡ Powered by Gemini 2.5 Flash</span>
   </div>
 </div>
 </body>

@@ -36,7 +36,7 @@ SYSTEM_INSTRUCTION = (
 
 github_card_agent = Agent(
     name="github_card_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.1-flash-lite-preview",
     description="Analyzes GitHub profiles and generates beautiful developer cards using MCP tools.",
     instruction=SYSTEM_INSTRUCTION,
 )
@@ -44,7 +44,7 @@ github_card_agent = Agent(
 def get_agent_with_tools():
     return Agent(
         name="github_card_agent",
-        model="gemini-2.5-flash",
+        model="gemini-3.1-flash-lite-preview",
         description="Analyzes GitHub profiles and generates beautiful developer cards using MCP tools.",
         instruction=SYSTEM_INSTRUCTION,
         tools=[_build_mcp_toolset()],
